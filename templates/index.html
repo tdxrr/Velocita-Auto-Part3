@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Velocita Auto | Estimasi Harga Mobil</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            VELOCITA<span>AUTO</span>
+        </div>
+
+        <div class="nav-label">
+            USED CAR PRICE ESTIMATOR
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <p class="eyebrow">SMART CAR VALUATION</p>
+
+            <h1>
+                Temukan Estimasi<br>
+                Harga Mobil Bekas Anda.
+            </h1>
+
+            <p class="hero-description">
+                Dapatkan estimasi harga mobil bekas berdasarkan
+                spesifikasi kendaraan menggunakan teknologi
+                Machine Learning.
+            </p>
+
+        </section>
+
+
+        <!-- FORM INPUT -->
+        <section class="form-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">VEHICLE INFORMATION</p>
+                    <h2>Informasi Kendaraan</h2>
+                </div>
+
+                <span class="step-number">01 / 01</span>
+
+            </div>
+
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <!-- BRAND -->
+                    <div class="form-group">
+
+                        <label for="brand">Merek Mobil</label>
+
+                        <input
+                            type="text"
+                            id="brand"
+                            name="brand"
+                            placeholder="Contoh: Maruti, Hyundai, Honda"
+                            value="{{ request.form.get('brand', '') }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- YEAR -->
+                    <div class="form-group">
+
+                        <label for="year">Tahun Produksi</label>
+
+                        <input
+                            type="number"
+                            id="year"
+                            name="year"
+                            min="1900"
+                            max="2026"
+                            placeholder="Contoh: 2018"
+                            value="{{ request.form.get('year', '') }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- KM -->
+                    <div class="form-group">
+
+                        <label for="km_driven">
+                            Jarak Tempuh (KM)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="km_driven"
+                            name="km_driven"
+                            min="0"
+                            step="any"
+                            placeholder="Contoh: 45000"
+                            value="{{ request.form.get('km_driven', '') }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- FUEL -->
+                    <div class="form-group">
+
+                        <label for="fuel">Bahan Bakar</label>
+
+                        <select id="fuel" name="fuel" required>
+
+                            <option value="">Pilih bahan bakar</option>
+
+                            <option value="Diesel"
+                                {% if request.form.get('fuel') == 'Diesel' %}selected{% endif %}>
+                                Diesel
+                            </option>
+
+                            <option value="Petrol"
+                                {% if request.form.get('fuel') == 'Petrol' %}selected{% endif %}>
+                                Petrol
+                            </option>
+
+                            <option value="CNG"
+                                {% if request.form.get('fuel') == 'CNG' %}selected{% endif %}>
+                                CNG
+                            </option>
+
+                            <option value="LPG"
+                                {% if request.form.get('fuel') == 'LPG' %}selected{% endif %}>
+                                LPG
+                            </option>
+
+                            <option value="Electric"
+                                {% if request.form.get('fuel') == 'Electric' %}selected{% endif %}>
+                                Electric
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SELLER -->
+                    <div class="form-group">
+
+                        <label for="seller_type">Tipe Penjual</label>
+
+                        <select id="seller_type" name="seller_type" required>
+
+                            <option value="">Pilih tipe penjual</option>
+
+                            <option value="Individual"
+                                {% if request.form.get('seller_type') == 'Individual' %}selected{% endif %}>
+                                Individual
+                            </option>
+
+                            <option value="Dealer"
+                                {% if request.form.get('seller_type') == 'Dealer' %}selected{% endif %}>
+                                Dealer
+                            </option>
+
+                            <option value="Trustmark Dealer"
+                                {% if request.form.get('seller_type') == 'Trustmark Dealer' %}selected{% endif %}>
+                                Trustmark Dealer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TRANSMISSION -->
+                    <div class="form-group">
+
+                        <label for="transmission">Transmisi</label>
+
+                        <select id="transmission" name="transmission" required>
+
+                            <option value="">Pilih transmisi</option>
+
+                            <option value="Manual"
+                                {% if request.form.get('transmission') == 'Manual' %}selected{% endif %}>
+                                Manual
+                            </option>
+
+                            <option value="Automatic"
+                                {% if request.form.get('transmission') == 'Automatic' %}selected{% endif %}>
+                                Automatic
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- OWNER -->
+                    <div class="form-group full-width">
+
+                        <label for="owner">Riwayat Kepemilikan</label>
+
+                        <select id="owner" name="owner" required>
+
+                            <option value="">Pilih kepemilikan</option>
+
+                            <option value="First Owner"
+                                {% if request.form.get('owner') == 'First Owner' %}selected{% endif %}>
+                                First Owner
+                            </option>
+
+                            <option value="Second Owner"
+                                {% if request.form.get('owner') == 'Second Owner' %}selected{% endif %}>
+                                Second Owner
+                            </option>
+
+                            <option value="Third Owner"
+                                {% if request.form.get('owner') == 'Third Owner' %}selected{% endif %}>
+                                Third Owner
+                            </option>
+
+                            <option value="Fourth & Above Owner"
+                                {% if request.form.get('owner') == 'Fourth & Above Owner' %}selected{% endif %}>
+                                Fourth & Above Owner
+                            </option>
+
+                            <option value="Test Drive Car"
+                                {% if request.form.get('owner') == 'Test Drive Car' %}selected{% endif %}>
+                                Test Drive Car
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="submit-button">
+                    Hitung Estimasi Harga
+                    <span>→</span>
+                </button>
+
+            </form>
+
+
+            <!-- ERROR -->
+            {% if error %}
+            <div class="error-box">
+                {{ error }}
+            </div>
+            {% endif %}
+
+
+            <!-- HASIL PREDIKSI -->
+            {% if hasil is not none %}
+
+            <div class="result-box">
+
+                <!-- SPESIFIKASI -->
+                <div class="result-heading">
+
+                    <p class="eyebrow">VEHICLE SPECIFICATIONS</p>
+
+                    <h3>Spesifikasi Kendaraan</h3>
+
+                    <p class="result-description">
+                        Berikut adalah data kendaraan yang kamu masukkan.
+                    </p>
+
+                </div>
+
+
+                <div class="spec-grid">
+
+                    {% for label, value in spesifikasi.items() %}
+
+                    <div class="spec-item">
+
+                        <span>{{ label }}</span>
+
+                        <strong>{{ value }}</strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- HARGA -->
+                <div class="price-section">
+
+                    <p class="eyebrow">ESTIMATED CAR PRICE</p>
+
+                    <h2 class="price-inr">
+                        ₹ {{ "{:,.0f}".format(hasil) }} INR
+                    </h2>
+
+                    <div class="converted-price">
+
+                        <span>Setara dengan</span>
+
+                        <h3>
+                            Rp {{ "{:,.0f}".format(hasil_idr).replace(",", ".") }} IDR
+                        </h3>
+
+                        <small>
+                            Kurs indikatif: 1 INR = {{ "{:,.2f}".format(kurs) }} IDR
+                        </small>
+
+                    </div>
+
+                    <p class="prediction-note">
+                        Hasil estimasi berdasarkan model Machine Learning Velocita Auto.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- INFORMASI MODEL -->
+        <section class="information">
+
+            <div class="info-item">
+                <strong>Ridge Regression</strong>
+                <span>Algoritma Machine Learning</span>
+            </div>
+
+            <div class="info-item">
+                <strong>43 Features</strong>
+                <span>Hasil preprocessing data</span>
+            </div>
+
+            <div class="info-item">
+                <strong>71.1%</strong>
+                <span>R² pada data pengujian</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 Velocita Auto.
+            Machine Learning Car Price Estimator.
+        </p>
+
+    </footer>
+
+</body>
+</html>
